@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>axiom-quant-web</title>
+</head>
+<body>
+<div id="app"></div>
+<script>
+    // 兼容 hqchart 内部对 CommonJS require("jquery") 的调用
+    if (typeof window.require === "undefined") {
+        const emptyJQ = function () {
+            return emptyJQ;
+        };
+        emptyJQ.fn = emptyJQ.prototype = {};
+        emptyJQ.extend = Object.assign;
+        emptyJQ.ajax = function () {
+            return Promise.resolve();
+        };
+        emptyJQ.get = function () {
+            return Promise.resolve();
+        };
+        emptyJQ.post = function () {
+            return Promise.resolve();
+        };
+
+        window.$ = window.jQuery = emptyJQ;
+        window.require = function (modName) {
+            if (modName === "jquery") {
+                return emptyJQ;
+            }
+            throw new Error('Module "' + modName + '" is not available in browser');
+        };
+    }
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
