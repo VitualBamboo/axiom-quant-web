@@ -22,7 +22,6 @@
       <el-button
           class="watchlist-button"
           text
-          size="small"
           :type="isWatchlisted ? 'warning' : 'default'"
           @click="handleToggleWatchlist"
       >
@@ -125,7 +124,18 @@ defineExpose({
 }
 
 .watchlist-button {
-  padding: 5px 8px;
+  padding: 4px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
   font-size: 20px;
+}
+
+.watchlist-button:hover,
+.watchlist-button:focus,
+.watchlist-button:active {
+  border: none;
+  box-shadow: none;
+  background: transparent;
 }
 </style>
