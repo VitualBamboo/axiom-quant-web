@@ -1,3 +1,4 @@
+
 <template>
   <div class="symbol-toolbar">
     <el-input
@@ -13,6 +14,24 @@
       加载股票
     </el-button>
 
+    <!-- 自选股状态 -->
+    <el-tooltip
+        :content="isWatchlisted ? '取消自选' : '加入自选'"
+        placement="top"
+    >
+      <el-button
+          class="watchlist-button"
+          text
+          :type="isWatchlisted ? 'warning' : 'default'"
+          @click="handleToggleWatchlist"
+      >
+        <el-icon :size="20">
+          <StarFilled v-if="isWatchlisted" />
+          <Star v-else />
+        </el-icon>
+      </el-button>
+    </el-tooltip>
+
     <el-button-group>
       <el-button
           size="small"
@@ -21,6 +40,7 @@
       >
         日K
       </el-button>
+
       <el-button
           size="small"
           :type="period === 1 ? 'primary' : 'default'"
@@ -28,6 +48,7 @@
       >
         周K
       </el-button>
+
       <el-button
           size="small"
           :type="period === 2 ? 'primary' : 'default'"
@@ -35,6 +56,7 @@
       >
         月K
       </el-button>
+
       <el-button
           size="small"
           :type="period === 3 ? 'primary' : 'default'"
@@ -48,15 +70,24 @@
 
 <script setup>
 import { ref } from "vue";
+import { Star, StarFilled } from "@element-plus/icons-vue";
 
 defineProps({
   period: {
     type: Number,
     default: 0,
   },
+  isWatchlisted: {
+    type: Boolean,
+    default: false,
+  },
 });
 
-const emit = defineEmits(["change-symbol", "change-period"]);
+const emit = defineEmits([
+  "change-symbol",
+  "change-period",
+  "toggle-watchlist",
+]);
 
 const inputStockCode = ref("");
 
@@ -67,11 +98,16 @@ function clearInput() {
 function handleLoadStock() {
   const code = (inputStockCode.value || "").trim();
   if (!code) return;
+
   emit("change-symbol", code);
 }
 
 function handleChangePeriod(targetPeriod) {
   emit("change-period", targetPeriod);
+}
+
+function handleToggleWatchlist() {
+  emit("toggle-watchlist");
 }
 
 defineExpose({
@@ -85,5 +121,10 @@ defineExpose({
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+}
+
+.watchlist-button {
+  padding: 5px 8px;
+  font-size: 20px;
 }
 </style>
