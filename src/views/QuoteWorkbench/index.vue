@@ -57,7 +57,9 @@
 
 
 <script setup>
+
 import { ref, computed, onMounted, onBeforeUnmount } from "vue";
+import { storeToRefs } from "pinia";
 import { ElMessage } from "element-plus";
 
 import SymbolToolbar from "./components/SymbolToolbar.vue";
@@ -65,19 +67,38 @@ import Watchlist from "./components/Watchlist.vue";
 import IndexNavigator from "./components/IndexNavigator.vue";
 import ValuationBar from "./components/ValuationBar.vue";
 import KlineChart from "./components/KlineChart.vue";
+import { useWatchlistStore } from "@/stores/watchlist";
+
+// ==================== 自选股 Store ====================
+
+const watchlistStore = useWatchlistStore();
+
+// 页面初始化时读取本地自选股
+watchlistStore.loadFromStorage();
+
+// 从 Store 中获取响应式自选股列表
+const { stocks: watchlist } = storeToRefs(watchlistStore);
+
+// ==================== 当前行情状态 ====================
 
 // 当前行情证券
 const currentSymbol = ref("002001");
 
-// 自选股列表
-const watchlist = ref([]);
-
 // 当前证券是否已加入自选
 const isWatchlisted = computed(() => {
-  return watchlist.value.some(
-      item => item.stockCode === currentSymbol.value
-  );
+  return watchlistStore.isWatchlisted(currentSymbol.value);
 });
+
+// 当前导航指数
+const selectedIndexCode = ref("");
+
+// 当前 K 线周期
+const activePeriod = ref(0);
+
+const toolbarRef = ref(null);
+const indexNavRef = ref(null);
+
+// ==================== 自选股操作 ====================
 
 // 通过自选股切换证券
 function handleSelectWatchlistStock(stockCode) {
@@ -87,19 +108,35 @@ function handleSelectWatchlistStock(stockCode) {
 
 // 删除自选股
 function handleRemoveWatchlistStock(stockCode) {
-  watchlist.value = watchlist.value.filter(
-      item => item.stockCode !== stockCode
-  );
+  const success = watchlistStore.removeStock(stockCode);
+
+  if (success) {
+    ElMessage.success("已取消自选");
+  }
 }
 
-// 当前导航指数
-const selectedIndexCode = ref("");
+// 添加或取消当前证券的自选状态
+function handleToggleWatchlist() {
+  const stockCode = currentSymbol.value;
 
-// 当前K线周期
-const activePeriod = ref(0);
+  if (!stockCode) return;
 
-const toolbarRef = ref(null);
-const indexNavRef = ref(null);
+  if (watchlistStore.isWatchlisted(stockCode)) {
+    watchlistStore.removeStock(stockCode);
+    ElMessage.success("已取消自选");
+  } else {
+    const success = watchlistStore.addStock({
+      stockCode,
+      stockName: stockCode,
+    });
+
+    if (success) {
+      ElMessage.success("已加入自选");
+    }
+  }
+}
+
+// ==================== 证券切换 ====================
 
 // 切换指数时清理股票输入框
 function handleIndexChange() {
@@ -119,34 +156,12 @@ function handleSelectComponentStock(stockCode) {
   currentSymbol.value = stockCode;
 }
 
-// 切换K线周期
+// 切换 K 线周期
 function handleChangePeriod(period) {
   activePeriod.value = period;
 }
 
-// 添加或取消当前证券的自选状态
-function handleToggleWatchlist() {
-  const stockCode = currentSymbol.value;
-
-  if (!stockCode) return;
-
-  const index = watchlist.value.findIndex(
-      item => item.stockCode === stockCode
-  );
-
-  if (index >= 0) {
-    watchlist.value.splice(index, 1);
-    ElMessage.success("已取消自选");
-    return;
-  }
-
-  watchlist.value.push({
-    stockCode,
-    stockName: stockCode,
-  });
-
-  ElMessage.success("已加入自选");
-}
+// ==================== 键盘操作 ====================
 
 // 键盘左右切换成分股
 function handleKeyDown(event) {
@@ -174,6 +189,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", handleKeyDown);
 });
+
 </script>
 
 

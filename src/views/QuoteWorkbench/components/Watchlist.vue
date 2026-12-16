@@ -70,7 +70,9 @@ function removeStock(item) {
 .watchlist {
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
+  flex: 0 0 240px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .watchlist-header {
@@ -94,7 +96,10 @@ function removeStock(item) {
 }
 
 .watchlist-content {
+  flex: 1;
+  min-height: 0;
   padding: 4px 0;
+  overflow-y: auto;
 }
 
 .watchlist-item {

@@ -22,6 +22,7 @@
       <el-button
           class="watchlist-button"
           text
+          size="small"
           :type="isWatchlisted ? 'warning' : 'default'"
           @click="handleToggleWatchlist"
       >
