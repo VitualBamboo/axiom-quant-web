@@ -12,7 +12,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/stock": {
-        target: "http://localhost:10001",
+        target: "http://localhost:8081",
         changeOrigin: true,
       },
     },
