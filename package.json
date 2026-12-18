@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "jquery": "^4.1.0",
+    "klinecharts": "^10.1.1",
     "pinia": "^4.1.0",
     "vue": "^3.5.47"
   },
