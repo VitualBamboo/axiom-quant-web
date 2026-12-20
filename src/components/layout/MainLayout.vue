@@ -10,6 +10,11 @@
 
 <script setup>
 import Sidebar from "./components/Sidebar.vue";
+import { useUserStore } from "@/stores/user";
+
+// 初始化本地匿名用户
+const userStore = useUserStore();
+userStore.initialize();
 </script>
 
 <style scoped lang="less">

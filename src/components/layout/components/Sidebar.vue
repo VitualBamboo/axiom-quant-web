@@ -18,6 +18,27 @@
         <span>{{ item.title }}</span>
       </router-link>
     </nav>
+
+    <!-- 当前用户信息 -->
+    <div class="user-info">
+      <el-avatar
+          :size="36"
+          :style="{ backgroundColor: userStore.user.avatarColor }"
+      >
+        <el-icon :size="20">
+          <UserFilled />
+        </el-icon>
+      </el-avatar>
+
+      <div class="user-detail">
+        <div class="user-name">
+          临时用户
+        </div>
+        <div class="user-type">
+          {{ userStore.user.userId.slice(0, 8) }}
+        </div>
+      </div>
+    </div>
   </aside>
 </template>
 
@@ -28,7 +49,13 @@ import {
   DataAnalysis,
   Operation,
   Briefcase,
+  UserFilled,
 } from "@element-plus/icons-vue";
+
+import { useUserStore } from "@/stores/user";
+
+// 获取当前用户 Store
+const userStore = useUserStore();
 
 // 一级业务导航
 const navigationItems = [
@@ -65,12 +92,15 @@ const navigationItems = [
   width: 150px;
   height: 100%;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
   background: #1f2937;
   color: #ffffff;
 }
 
 .logo {
   height: 64px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   padding: 0 20px;
@@ -103,5 +133,31 @@ const navigationItems = [
 .navigation-item.active {
   background: #374151;
   color: #60a5fa;
+}
+
+// 当前用户信息
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 16px 12px;
+  border-top: 1px solid #374151;
+}
+
+.user-detail {
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.user-type {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #9ca3af;
 }
 </style>
