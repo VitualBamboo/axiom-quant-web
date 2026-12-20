@@ -1,11 +1,6 @@
 import { defineStore } from "pinia";
 import { useUserStore } from "./user";
 
-// 根据用户 ID 生成独立的自选股存储键
-function getStorageKey(userId) {
-    return `axiom-quant-watchlist-${userId}`;
-}
-
 export const useWatchlistStore = defineStore("watchlist", {
     state: () => ({
         stocks: [],
@@ -21,48 +16,29 @@ export const useWatchlistStore = defineStore("watchlist", {
     },
 
     actions: {
-        // 获取当前用户的存储键
-        getCurrentStorageKey() {
+        // 获取当前用户的自选股本地存储键
+        getWatchlistKey() {
             const userStore = useUserStore();
-
-            return getStorageKey(userStore.user.userId);
+            return `axiom-quant-watchlist-${userStore.user.userId}`;
         },
 
-        // 从当前用户的本地存储读取自选股
+        // 从本地存储读取自选股
         loadFromStorage() {
-            const storageKey = this.getCurrentStorageKey();
-            const storedStocks = localStorage.getItem(storageKey);
-
-            if (!storedStocks) {
-                this.stocks = [];
-                return;
-            }
-
-            try {
-                const stocks = JSON.parse(storedStocks);
-
-                this.stocks = stocks.map(item => ({
-                    stockCode: item.stockCode,
-                    stockName: item.stockName,
-                }));
-            } catch {
-                this.stocks = [];
-            }
+            const storedStocks = localStorage.getItem(this.getWatchlistKey());
+            this.stocks = JSON.parse(storedStocks || "[]");
         },
 
-        // 保存当前用户的自选股
+        // 保存自选股到本地存储
         saveToStorage() {
-            const storageKey = this.getCurrentStorageKey();
-
             localStorage.setItem(
-                storageKey,
+                this.getWatchlistKey(),
                 JSON.stringify(this.stocks)
             );
         },
 
         // 添加自选股
         addStock(stock) {
-            const stockCode = stock.stockCode?.trim();
+            const stockCode = stock.stockCode.trim();
 
             if (!stockCode || this.isWatchlisted(stockCode)) {
                 return false;
@@ -74,7 +50,6 @@ export const useWatchlistStore = defineStore("watchlist", {
             });
 
             this.saveToStorage();
-
             return true;
         },
 
@@ -90,7 +65,6 @@ export const useWatchlistStore = defineStore("watchlist", {
 
             this.stocks.splice(index, 1);
             this.saveToStorage();
-
             return true;
         },
     },
