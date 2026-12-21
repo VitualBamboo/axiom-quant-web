@@ -176,7 +176,11 @@ function selectStock(indexCode, item, itemIndex) {
   activeIndexCode.value = indexCode;
   currentIndexMap[indexCode] = itemIndex;
 
-  emit("select-stock", item.stockCode);
+  emit("select-stock", {
+    stockCode: item.stockCode,
+    stockName: item.stockName,
+    market: item.market,
+  });
 }
 
 // 左右键盘切换
@@ -201,7 +205,11 @@ function changeStock(direction) {
   const item = components[currentIndex];
 
   if (item?.stockCode) {
-    emit("select-stock", item.stockCode);
+    emit("select-stock", {
+      stockCode: item.stockCode,
+      stockName: item.stockName,
+      market: item.market,
+    });
   }
 }
 

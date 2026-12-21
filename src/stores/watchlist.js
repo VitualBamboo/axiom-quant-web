@@ -8,9 +8,11 @@ export const useWatchlistStore = defineStore("watchlist", {
 
     getters: {
         // 判断股票是否已加入自选
-        isWatchlisted: (state) => (stockCode) => {
+        isWatchlisted: (state) => (stock) => {
             return state.stocks.some(
-                item => item.stockCode === stockCode
+                item =>
+                    item.market === stock.market &&
+                    item.stockCode === stock.stockCode
             );
         },
     },
@@ -38,25 +40,28 @@ export const useWatchlistStore = defineStore("watchlist", {
 
         // 添加自选股
         addStock(stock) {
-            const stockCode = stock.stockCode.trim();
+            const newStock = {
+                stockCode: stock.stockCode.trim(),
+                stockName: stock.stockName,
+                market: stock.market,
+            };
 
-            if (!stockCode || this.isWatchlisted(stockCode)) {
+            if (!newStock.stockCode || this.isWatchlisted(newStock)) {
                 return false;
             }
 
-            this.stocks.push({
-                stockCode,
-                stockName: stock.stockName || stockCode,
-            });
+            this.stocks.push(newStock);
 
             this.saveToStorage();
             return true;
         },
 
         // 删除自选股
-        removeStock(stockCode) {
+        removeStock(stock) {
             const index = this.stocks.findIndex(
-                item => item.stockCode === stockCode
+                item =>
+                    item.market === stock.market &&
+                    item.stockCode === stock.stockCode
             );
 
             if (index === -1) {

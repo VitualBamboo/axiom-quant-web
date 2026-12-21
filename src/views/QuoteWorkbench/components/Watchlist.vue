@@ -1,4 +1,3 @@
-
 <template>
   <div class="watchlist">
     <div class="watchlist-header">
@@ -9,11 +8,13 @@
     <div class="watchlist-content">
       <div
           v-for="item in stocks"
-          :key="item.stockCode"
+          :key="`${item.market}_${item.stockCode}`"
           class="watchlist-item"
           :class="{
-          'is-active': item.stockCode === modelValue
-        }"
+            'is-active':
+              item.market === modelValue?.market &&
+              item.stockCode === modelValue?.stockCode
+          }"
           @click="selectStock(item)"
       >
         <span class="stock-name">
@@ -47,8 +48,8 @@ defineProps({
     default: () => [],
   },
   modelValue: {
-    type: String,
-    default: "",
+    type: Object,
+    default: null,
   },
 });
 
@@ -58,11 +59,11 @@ const emit = defineEmits([
 ]);
 
 function selectStock(item) {
-  emit("select-stock", item.stockCode);
+  emit("select-stock", item);
 }
 
 function removeStock(item) {
-  emit("remove-stock", item.stockCode);
+  emit("remove-stock", item);
 }
 </script>
 

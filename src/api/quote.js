@@ -33,4 +33,11 @@ export function fetchAnnouncementInfo(stockCode) {
     });
 }
 
+// 搜索股票基础信息
+export function searchStockBasic(keyword) {
+    return quoteHttp.get("/stock/basic/search", {
+        params: { keyword },
+    });
+}
+
 export default quoteHttp;

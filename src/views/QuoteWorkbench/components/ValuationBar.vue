@@ -1,7 +1,8 @@
+
 <template>
-  <div v-if="stockCode" class="valuation-bar">
+  <div v-if="stock?.stockCode" class="valuation-bar">
     <span class="metric code-tag">
-      <strong>{{ stockCode }}</strong>
+      <strong>{{ stock.stockCode }}</strong>
     </span>
     <span class="metric name-tag" :title="latestValue.stockName || '--'">
       <strong>{{ latestValue.stockName || "--" }}</strong>
@@ -38,9 +39,9 @@ import { ref, watch } from "vue";
 import { fetchStockLatestValue } from "@/api/quote";
 
 const props = defineProps({
-  stockCode: {
-    type: String,
-    default: "",
+  stock: {
+    type: Object,
+    required: true,
   },
 });
 
@@ -74,10 +75,10 @@ async function loadValue(code) {
 }
 
 watch(
-    () => props.stockCode,
-    (val) => {
-      if (val) {
-        loadValue(val);
+    () => props.stock,
+    (stock) => {
+      if (stock?.stockCode) {
+        loadValue(stock.stockCode);
       }
     },
     { immediate: true }

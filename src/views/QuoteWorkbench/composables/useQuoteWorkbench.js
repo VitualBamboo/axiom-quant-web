@@ -18,12 +18,16 @@ export function useQuoteWorkbench() {
 
     // ==================== 当前行情状态 ====================
 
-    // 当前行情证券
-    const currentSymbol = ref("002001");
+    // 当前股票
+    const currentStock = ref({
+        stockCode: "002001",
+        stockName: "新和成",
+        market: "CN",
+    });
 
-    // 当前证券是否已加入自选
+    // 当前股票是否已加入自选
     const isWatchlisted = computed(() => {
-        return watchlistStore.isWatchlisted(currentSymbol.value);
+        return watchlistStore.isWatchlisted(currentStock.value);
     });
 
     // 当前导航指数
@@ -40,35 +44,32 @@ export function useQuoteWorkbench() {
 
     // ==================== 自选股操作 ====================
 
-    // 通过自选股切换证券
-    function handleSelectWatchlistStock(stockCode) {
-        currentSymbol.value = stockCode;
+    // 通过自选股切换股票
+    function handleSelectWatchlistStock(stock) {
+        currentStock.value = stock;
         selectedIndexCode.value = "";
     }
 
     // 删除自选股
-    function handleRemoveWatchlistStock(stockCode) {
-        const success = watchlistStore.removeStock(stockCode);
+    function handleRemoveWatchlistStock(stock) {
+        const success = watchlistStore.removeStock(stock);
 
         if (success) {
             ElMessage.success("已取消自选");
         }
     }
 
-    // 添加或取消当前证券的自选状态
+    // 添加或取消当前股票的自选状态
     function handleToggleWatchlist() {
-        const stockCode = currentSymbol.value;
+        const stock = currentStock.value;
 
-        if (!stockCode) return;
+        if (!stock) return;
 
-        if (watchlistStore.isWatchlisted(stockCode)) {
-            watchlistStore.removeStock(stockCode);
+        if (watchlistStore.isWatchlisted(stock)) {
+            watchlistStore.removeStock(stock);
             ElMessage.success("已取消自选");
         } else {
-            const success = watchlistStore.addStock({
-                stockCode,
-                stockName: stockCode,
-            });
+            const success = watchlistStore.addStock(stock);
 
             if (success) {
                 ElMessage.success("已加入自选");
@@ -76,7 +77,7 @@ export function useQuoteWorkbench() {
         }
     }
 
-    // ==================== 证券切换 ====================
+    // ==================== 股票切换 ====================
 
     // 切换指数时清理股票输入框
     function handleIndexChange() {
@@ -85,15 +86,15 @@ export function useQuoteWorkbench() {
         }
     }
 
-    // 通过工具栏输入股票代码
-    function handleChangeSymbol(stockCode) {
-        currentSymbol.value = stockCode;
+    // 通过工具栏选择股票
+    function handleChangeSymbol(stock) {
+        currentStock.value = stock;
         selectedIndexCode.value = "";
     }
 
     // 通过指数成分股选择股票
-    function handleSelectComponentStock(stockCode) {
-        currentSymbol.value = stockCode;
+    function handleSelectComponentStock(stock) {
+        currentStock.value = stock;
     }
 
     // 切换 K 线周期
@@ -103,7 +104,7 @@ export function useQuoteWorkbench() {
 
     return {
         watchlist,
-        currentSymbol,
+        currentStock,
         isWatchlisted,
         selectedIndexCode,
         activePeriod,

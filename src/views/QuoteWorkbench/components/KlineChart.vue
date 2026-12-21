@@ -26,10 +26,10 @@ import {
   fetchAnnouncementInfo,
 } from "@/api/quote";
 
-// 接收父组件传入的股票代码
+// 接收父组件传入的股票对象
 const props = defineProps({
-  symbol: {
-    type: String,
+  stock: {
+    type: Object,
     required: true,
   },
 });
@@ -85,7 +85,8 @@ const chartStyles = {
  */
 async function loadKlineData({ symbol, callback }) {
   try {
-    const response = await fetchKlineHistory(symbol.ticker);
+    const stockCode = symbol.ticker;
+    const response = await fetchKlineHistory(stockCode);
     const klineList = response.data || [];
 
     // 返回K线数据
@@ -95,7 +96,7 @@ async function loadKlineData({ symbol, callback }) {
     chart?.setOffsetRightDistance(0);
 
     // 加载公告并匹配对应K线
-    const announcementList = await loadAnnouncementData(symbol.ticker);
+    const announcementList = await loadAnnouncementData(stockCode);
 
     currentMatchedAnnouncements = matchAnnouncementsWithKlines(
         announcementList,
@@ -277,7 +278,7 @@ function initChart() {
 
   // 设置当前股票
   chart.setSymbol({
-    ticker: props.symbol,
+    ticker: props.stock.stockCode,
     pricePrecision: 4,
     volumePrecision: 0,
   });
@@ -326,12 +327,16 @@ function initChart() {
 }
 
 /**
- * 监听股票代码变化，切换图表数据。
+ * 监听股票对象变化，切换图表数据。
  */
 watch(
-    () => props.symbol,
-    (newSymbol, oldSymbol) => {
-      if (!chart || !newSymbol || newSymbol === oldSymbol) {
+    () => props.stock,
+    (newStock, oldStock) => {
+      if (
+          !chart ||
+          !newStock ||
+          newStock.stockCode === oldStock?.stockCode
+      ) {
         return;
       }
 
@@ -341,7 +346,7 @@ watch(
 
       // 修改股票代码后，KLineChart 会重新触发数据加载
       chart.setSymbol({
-        ticker: newSymbol,
+        ticker: newStock.stockCode,
         pricePrecision: 4,
         volumePrecision: 0,
       });

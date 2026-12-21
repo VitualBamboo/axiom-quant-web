@@ -6,7 +6,7 @@
       <section class="panel-card watchlist-card">
         <Watchlist
             :stocks="watchlist"
-            :model-value="currentSymbol"
+            :model-value="currentStock"
             @select-stock="handleSelectWatchlistStock"
             @remove-stock="handleRemoveWatchlistStock"
         />
@@ -39,21 +39,19 @@
 
       <!-- 估值指标卡片 -->
       <section class="panel-card workbench-metrics-bar">
-        <ValuationBar :stock-code="currentSymbol" />
+        <ValuationBar :stock-code="currentStock.stockCode" />
       </section>
 
       <!-- K线图主卡片 -->
       <section class="panel-card workbench-chart-section">
         <KlineChart
-            :symbol="currentSymbol"
+            :stock="currentStock"
             :period="activePeriod"
         />
       </section>
     </main>
-
   </div>
 </template>
-
 
 <script setup>
 import SymbolToolbar from "./components/SymbolToolbar.vue";
@@ -66,7 +64,7 @@ import { useQuoteWorkbench } from "./composables/useQuoteWorkbench";
 
 const {
   watchlist,
-  currentSymbol,
+  currentStock,
   isWatchlisted,
   selectedIndexCode,
   activePeriod,
