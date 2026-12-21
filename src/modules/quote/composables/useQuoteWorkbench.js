@@ -35,8 +35,9 @@ export function useQuoteWorkbench() {
 
     // 当前 K 线周期
     const activePeriod = ref(0);
+    // 股票搜索框清空信号
+    const searchClearCount = ref(0);
 
-    const toolbarRef = ref(null);
     const indexNavRef = ref(null);
 
     // 键盘左右切换指数成分股
@@ -47,6 +48,7 @@ export function useQuoteWorkbench() {
     // 通过自选股切换股票
     function handleSelectWatchlistStock(stock) {
         selectStock(stock);
+        searchClearCount.value++;
     }
 
     // 删除自选股
@@ -88,9 +90,7 @@ export function useQuoteWorkbench() {
 
     // 切换指数时清理股票输入框
     function handleIndexChange() {
-        if (toolbarRef.value) {
-            toolbarRef.value.clearInput();
-        }
+        searchClearCount.value++;
     }
 
     // 通过工具栏选择股票
@@ -115,7 +115,7 @@ export function useQuoteWorkbench() {
         isWatchlisted,
         selectedIndexCode,
         activePeriod,
-        toolbarRef,
+        searchClearCount,
         indexNavRef,
         handleSelectWatchlistStock,
         handleRemoveWatchlistStock,

@@ -1,29 +1,5 @@
 <template>
   <div class="stock-toolbar">
-    <!-- 搜索栏 -->
-    <el-autocomplete
-        v-model="searchKeyword"
-        :fetch-suggestions="querySearch"
-        :trigger-on-focus="false"
-        :debounce="300"
-        :highlight-first-item="true"
-        value-key="stockName"
-        placeholder="输入股票名称或代码"
-        size="small"
-        clearable
-        style="width: 220px"
-        @select="handleSelectStock"
-    >
-      <template #default="{ item }">
-        <!-- 智能联想 -->
-        <div class="stock-suggestion">
-          <span class="stock-name">{{ item.stockName }}</span>
-          <span class="stock-code">{{ item.stockCode }}</span>
-          <span class="stock-market">{{ item.market === "CN" ? "A股" : item.market }}</span>
-        </div>
-      </template>
-    </el-autocomplete>
-
     <!-- 自选五角星 -->
     <el-tooltip
         :content="isWatchlisted ? '取消自选' : '加入自选'"
@@ -80,10 +56,7 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
-import { ElMessage } from "element-plus";
 import { Star, StarFilled } from "@element-plus/icons-vue";
-import { searchStockBasic } from "@/api/quote";
 
 defineProps({
   period: {
@@ -97,41 +70,9 @@ defineProps({
 });
 
 const emit = defineEmits([
-  "change-stock",
   "change-period",
   "toggle-watchlist",
 ]);
-
-const searchKeyword = ref("");
-
-// 搜索股票
-async function querySearch(keyword, callback) {
-  const query = keyword.trim();
-
-  if (!query) {
-    callback([]);
-    return;
-  }
-
-  try {
-    const stocks = await searchStockBasic(query);
-    callback(stocks || []);
-  } catch (error) {
-    callback([]);
-    ElMessage.error("股票搜索失败");
-  }
-}
-
-// 选择股票
-function handleSelectStock(stock) {
-  searchKeyword.value = stock.stockName;
-  emit("change-stock", stock);
-}
-
-// 清空搜索框
-function clearInput() {
-  searchKeyword.value = "";
-}
 
 // 切换 K 线周期
 function handleChangePeriod(targetPeriod) {
@@ -142,10 +83,6 @@ function handleChangePeriod(targetPeriod) {
 function handleToggleWatchlist() {
   emit("toggle-watchlist");
 }
-
-defineExpose({
-  clearInput,
-});
 </script>
 
 <style scoped lang="less">
@@ -154,27 +91,6 @@ defineExpose({
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-}
-
-.stock-suggestion {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  .stock-name {
-    flex: 1;
-    color: #303133;
-  }
-
-  .stock-code {
-    color: #909399;
-    font-size: 12px;
-  }
-
-  .stock-market {
-    color: #409eff;
-    font-size: 11px;
-  }
 }
 
 .watchlist-button {

@@ -27,11 +27,13 @@
     <main class="workbench-main">
       <!-- 股票工具栏卡片 -->
       <header class="panel-card workbench-top-bar">
+        <StockSearch
+            :clear-count="searchClearCount"
+            @select="handleChangeStock"
+        />
         <StockToolbar
-            ref="toolbarRef"
             :period="activePeriod"
             :is-watchlisted="isWatchlisted"
-            @change-stock="handleChangeStock"
             @change-period="handleChangePeriod"
             @toggle-watchlist="handleToggleWatchlist"
         />
@@ -57,7 +59,7 @@
 import StockToolbar from "../components/StockToolbar.vue";
 import ValuationBar from "../components/ValuationBar.vue";
 import KlineChart from "../components/KlineChart.vue";
-
+import StockSearch from "@/modules/stock/components/StockSearch.vue";
 import IndexNavigator from "@/modules/index/components/IndexNavigator.vue";
 import Watchlist from "@/modules/watchlist/components/Watchlist.vue";
 
@@ -69,7 +71,7 @@ const {
   isWatchlisted,
   selectedIndexCode,
   activePeriod,
-  toolbarRef,
+  searchClearCount,
   indexNavRef,
   handleSelectWatchlistStock,
   handleRemoveWatchlistStock,
