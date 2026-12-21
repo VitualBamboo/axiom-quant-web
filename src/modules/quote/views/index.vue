@@ -1,4 +1,3 @@
-
 <template>
   <div class="quote-workbench">
     <!-- 左侧证券导航 -->
@@ -26,9 +25,9 @@
 
     <!-- 右侧行情工作区 -->
     <main class="workbench-main">
-      <!-- 顶部工具栏卡片 -->
+      <!-- 股票工具栏卡片 -->
       <header class="panel-card workbench-top-bar">
-        <SymbolToolbar
+        <StockToolbar
             ref="toolbarRef"
             :period="activePeriod"
             :is-watchlisted="isWatchlisted"
@@ -43,7 +42,7 @@
         <ValuationBar :stock="currentStock" />
       </section>
 
-      <!-- K线图主卡片 -->
+      <!-- K线图卡片 -->
       <section class="panel-card workbench-chart-section">
         <KlineChart
             :stock="currentStock"
@@ -55,7 +54,7 @@
 </template>
 
 <script setup>
-import SymbolToolbar from "../components/SymbolToolbar.vue";
+import StockToolbar from "../components/StockToolbar.vue";
 import ValuationBar from "../components/ValuationBar.vue";
 import KlineChart from "../components/KlineChart.vue";
 

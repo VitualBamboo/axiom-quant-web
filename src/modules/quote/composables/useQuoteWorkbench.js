@@ -1,4 +1,3 @@
-
 import { ref, computed } from "vue";
 import { storeToRefs } from "pinia";
 import { ElMessage } from "element-plus";
@@ -47,8 +46,7 @@ export function useQuoteWorkbench() {
 
     // 通过自选股切换股票
     function handleSelectWatchlistStock(stock) {
-        currentStock.value = stock;
-        selectedIndexCode.value = "";
+        selectStock(stock);
     }
 
     // 删除自选股
@@ -79,6 +77,11 @@ export function useQuoteWorkbench() {
     }
 
     // ==================== 股票切换 ====================
+    // 统一切换当前股票
+    function selectStock(stock) {
+        currentStock.value = stock;
+        selectedIndexCode.value = "";
+    }
 
     // 切换指数时清理股票输入框
     function handleIndexChange() {
@@ -89,13 +92,12 @@ export function useQuoteWorkbench() {
 
     // 通过工具栏选择股票
     function handleChangeSymbol(stock) {
-        currentStock.value = stock;
-        selectedIndexCode.value = "";
+        selectStock(stock);
     }
 
     // 通过指数成分股选择股票
     function handleSelectComponentStock(stock) {
-        currentStock.value = stock;
+        selectStock(stock);
     }
 
     // 切换 K 线周期
