@@ -15,7 +15,7 @@
         @select="handleSelectStock"
     >
       <template #default="{ item }">
-        // 智能联想
+        <!-- 智能联想 -->
         <div class="stock-suggestion">
           <span class="stock-name">{{ item.stockName }}</span>
           <span class="stock-code">{{ item.stockCode }}</span>
