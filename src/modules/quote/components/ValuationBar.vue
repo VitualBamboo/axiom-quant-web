@@ -77,6 +77,8 @@ async function loadValue(code) {
 watch(
     () => props.stock,
     (stock) => {
+      latestValue.value = {};
+
       if (stock?.stockCode) {
         loadValue(stock.stockCode);
       }

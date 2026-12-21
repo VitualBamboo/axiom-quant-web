@@ -10,27 +10,27 @@ const routes = [
             {
                 path: "quote",
                 name: "QuoteWorkbench",
-                component: () => import("@/views/QuoteWorkbench/index.vue"),
+                component: () => import("@/modules/quote/views/index.vue"),
             },
             {
                 path: "calendar",
                 name: "MarketCalendar",
-                component: () => import("@/views/MarketCalendar/index.vue"),
+                component: () => import("@/modules/market-calendar/views/index.vue"),
             },
             {
                 path: "fundamental",
                 name: "FundamentalAnalysis",
-                component: () => import("@/views/FundamentalAnalysis/index.vue"),
+                component: () => import("@/modules/fundamental/views/index.vue"),
             },
             {
                 path: "strategy",
                 name: "StrategyResearch",
-                component: () => import("@/views/StrategyResearch/index.vue"),
+                component: () => import("@/modules/strategy/views/index.vue"),
             },
             {
                 path: "portfolio",
                 name: "Portfolio",
-                component: () => import("@/views/Portfolio/index.vue"),
+                component: () => import("@/modules/portfolio/views/index.vue"),
             },
         ],
     },

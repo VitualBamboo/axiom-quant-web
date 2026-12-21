@@ -1,4 +1,3 @@
-
 <template>
   <div class="symbol-toolbar">
     <!-- 股票搜索 -->

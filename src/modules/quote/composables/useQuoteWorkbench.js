@@ -1,7 +1,8 @@
+
 import { ref, computed } from "vue";
 import { storeToRefs } from "pinia";
 import { ElMessage } from "element-plus";
-import { useWatchlistStore } from "@/stores/watchlist";
+import { useWatchlistStore } from "@/modules/watchlist/stores/watchlist";
 import { useQuoteKeyboard } from "./useQuoteKeyboard";
 
 export function useQuoteWorkbench() {

@@ -1,5 +1,6 @@
+
 import { defineStore } from "pinia";
-import { useUserStore } from "./user";
+import { useUserStore } from "@/stores/user";
 
 export const useWatchlistStore = defineStore("watchlist", {
     state: () => ({
@@ -41,9 +42,8 @@ export const useWatchlistStore = defineStore("watchlist", {
         // 添加自选股
         addStock(stock) {
             const newStock = {
+                ...stock,
                 stockCode: stock.stockCode.trim(),
-                stockName: stock.stockName,
-                market: stock.market,
             };
 
             if (!newStock.stockCode || this.isWatchlisted(newStock)) {

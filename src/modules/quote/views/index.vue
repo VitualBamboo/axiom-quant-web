@@ -1,3 +1,4 @@
+
 <template>
   <div class="quote-workbench">
     <!-- 左侧证券导航 -->
@@ -39,7 +40,7 @@
 
       <!-- 估值指标卡片 -->
       <section class="panel-card workbench-metrics-bar">
-        <ValuationBar :stock-code="currentStock.stockCode" />
+        <ValuationBar :stock="currentStock" />
       </section>
 
       <!-- K线图主卡片 -->
@@ -54,13 +55,14 @@
 </template>
 
 <script setup>
-import SymbolToolbar from "./components/SymbolToolbar.vue";
-import Watchlist from "./components/Watchlist.vue";
-import IndexNavigator from "./components/IndexNavigator.vue";
-import ValuationBar from "./components/ValuationBar.vue";
-import KlineChart from "./components/KlineChart.vue";
+import SymbolToolbar from "../components/SymbolToolbar.vue";
+import ValuationBar from "../components/ValuationBar.vue";
+import KlineChart from "../components/KlineChart.vue";
 
-import { useQuoteWorkbench } from "./composables/useQuoteWorkbench";
+import IndexNavigator from "@/modules/index/components/IndexNavigator.vue";
+import Watchlist from "@/modules/watchlist/components/Watchlist.vue";
+
+import { useQuoteWorkbench } from "../composables/useQuoteWorkbench";
 
 const {
   watchlist,
@@ -83,11 +85,11 @@ const {
 <style scoped lang="less">
 .quote-workbench {
   /* 主题变量：浅色工作台 */
-  --wb-canvas-bg: #f3f5f8;      /* 底层画布灰 */
-  --wb-card-bg: #ffffff;        /* 卡片纯白 */
-  --wb-border-color: #e5e8ef;   /* 极细描边 */
-  --wb-radius: 10px;            /* 统一圆角 */
-  --wb-gap: 10px;               /* 模块统一间距 */
+  --wb-canvas-bg: #f3f5f8;
+  --wb-card-bg: #ffffff;
+  --wb-border-color: #e5e8ef;
+  --wb-radius: 10px;
+  --wb-gap: 10px;
   --wb-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 
   display: flex;
@@ -102,7 +104,6 @@ const {
   background-color: var(--wb-canvas-bg);
 }
 
-/* 通用卡片基类 */
 .panel-card {
   background-color: var(--wb-card-bg);
   border: 1px solid var(--wb-border-color);
@@ -113,7 +114,6 @@ const {
   overflow: hidden;
 }
 
-/* 左侧证券导航栏 */
 .security-sidebar {
   display: flex;
   flex-direction: column;
@@ -125,7 +125,6 @@ const {
   min-height: 0;
 }
 
-/* 自选股卡片：按内容自适应，最高占左侧 44% */
 .watchlist-card {
   flex: 0 0 auto;
   max-height: 44%;
@@ -133,14 +132,12 @@ const {
   flex-direction: column;
 }
 
-/* 指数成分股卡片：占满左侧剩余高度 */
 .index-card {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-/* 右侧行情主工作区 */
 .workbench-main {
   display: flex;
   flex: 1;
@@ -150,7 +147,6 @@ const {
   min-height: 0;
 }
 
-/* 顶部工具栏卡片 */
 .workbench-top-bar {
   flex-shrink: 0;
   display: flex;
@@ -160,13 +156,11 @@ const {
   padding: 10px 14px;
 }
 
-/* 估值指标卡片 */
 .workbench-metrics-bar {
   flex-shrink: 0;
   padding: 10px 14px;
 }
 
-/* K线图主卡片：尽可能铺满视觉中心 */
 .workbench-chart-section {
   flex: 1;
   display: flex;

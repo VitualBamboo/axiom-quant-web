@@ -1,4 +1,3 @@
-
 <template>
   <div class="security-navigator">
     <div class="navigator-title">市场指数</div>
@@ -78,7 +77,7 @@
 <script setup>
 import { ref, reactive, watch } from "vue";
 import { ArrowDown, ArrowRight } from "@element-plus/icons-vue";
-import { fetchIndexComponents } from "../../../api/quote";
+import { fetchIndexComponents } from "@/api/quote";
 
 const props = defineProps({
   modelValue: {
@@ -176,11 +175,7 @@ function selectStock(indexCode, item, itemIndex) {
   activeIndexCode.value = indexCode;
   currentIndexMap[indexCode] = itemIndex;
 
-  emit("select-stock", {
-    stockCode: item.stockCode,
-    stockName: item.stockName,
-    market: item.market,
-  });
+  emit("select-stock", item);
 }
 
 // 左右键盘切换
@@ -205,11 +200,7 @@ function changeStock(direction) {
   const item = components[currentIndex];
 
   if (item?.stockCode) {
-    emit("select-stock", {
-      stockCode: item.stockCode,
-      stockName: item.stockName,
-      market: item.market,
-    });
+    emit("select-stock", item);
   }
 }
 
