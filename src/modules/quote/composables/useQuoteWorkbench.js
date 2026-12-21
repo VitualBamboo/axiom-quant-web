@@ -78,9 +78,12 @@ export function useQuoteWorkbench() {
 
     // ==================== 股票切换 ====================
     // 统一切换当前股票
-    function selectStock(stock) {
+    function selectStock(stock, clearIndex = true) {
         currentStock.value = stock;
-        selectedIndexCode.value = "";
+
+        if (clearIndex) {
+            selectedIndexCode.value = "";
+        }
     }
 
     // 切换指数时清理股票输入框
@@ -91,13 +94,14 @@ export function useQuoteWorkbench() {
     }
 
     // 通过工具栏选择股票
-    function handleChangeSymbol(stock) {
+    function handleChangeStock(stock) {
         selectStock(stock);
     }
 
     // 通过指数成分股选择股票
     function handleSelectComponentStock(stock) {
-        selectStock(stock);
+        // 不清空当前指数
+        selectStock(stock, false);
     }
 
     // 切换 K 线周期
@@ -117,7 +121,7 @@ export function useQuoteWorkbench() {
         handleRemoveWatchlistStock,
         handleToggleWatchlist,
         handleIndexChange,
-        handleChangeSymbol,
+        handleChangeStock,
         handleSelectComponentStock,
         handleChangePeriod,
     };

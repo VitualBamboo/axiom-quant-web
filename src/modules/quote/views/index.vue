@@ -31,7 +31,7 @@
             ref="toolbarRef"
             :period="activePeriod"
             :is-watchlisted="isWatchlisted"
-            @change-symbol="handleChangeSymbol"
+            @change-stock="handleChangeStock"
             @change-period="handleChangePeriod"
             @toggle-watchlist="handleToggleWatchlist"
         />
@@ -75,7 +75,7 @@ const {
   handleRemoveWatchlistStock,
   handleToggleWatchlist,
   handleIndexChange,
-  handleChangeSymbol,
+  handleChangeStock,
   handleSelectComponentStock,
   handleChangePeriod,
 } = useQuoteWorkbench();

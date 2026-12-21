@@ -1,8 +1,8 @@
 <template>
-  <div class="symbol-toolbar">
-    <!-- 股票搜索 -->
+  <div class="stock-toolbar">
+    <!-- 搜索栏 -->
     <el-autocomplete
-        v-model="inputStockCode"
+        v-model="searchKeyword"
         :fetch-suggestions="querySearch"
         :trigger-on-focus="false"
         :debounce="300"
@@ -15,6 +15,7 @@
         @select="handleSelectStock"
     >
       <template #default="{ item }">
+        // 智能联想
         <div class="stock-suggestion">
           <span class="stock-name">{{ item.stockName }}</span>
           <span class="stock-code">{{ item.stockCode }}</span>
@@ -23,7 +24,7 @@
       </template>
     </el-autocomplete>
 
-    <!-- 自选股状态 -->
+    <!-- 自选五角星 -->
     <el-tooltip
         :content="isWatchlisted ? '取消自选' : '加入自选'"
         placement="top"
@@ -96,12 +97,12 @@ defineProps({
 });
 
 const emit = defineEmits([
-  "change-symbol",
+  "change-stock",
   "change-period",
   "toggle-watchlist",
 ]);
 
-const inputStockCode = ref("");
+const searchKeyword = ref("");
 
 // 搜索股票
 async function querySearch(keyword, callback) {
@@ -123,13 +124,13 @@ async function querySearch(keyword, callback) {
 
 // 选择股票
 function handleSelectStock(stock) {
-  inputStockCode.value = stock.stockName;
-  emit("change-symbol", stock);
+  searchKeyword.value = stock.stockName;
+  emit("change-stock", stock);
 }
 
 // 清空搜索框
 function clearInput() {
-  inputStockCode.value = "";
+  searchKeyword.value = "";
 }
 
 // 切换 K 线周期
@@ -148,7 +149,7 @@ defineExpose({
 </script>
 
 <style scoped lang="less">
-.symbol-toolbar {
+.stock-toolbar {
   display: flex;
   align-items: center;
   gap: 8px;
