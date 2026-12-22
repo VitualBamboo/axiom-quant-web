@@ -1,5 +1,4 @@
 import { ref } from "vue";
-import { useWatchlist } from "@/modules/watchlist/composables/useWatchlist";
 import { useStockToolbar } from "@/modules/toolbar/composables/useStockToolbar";
 import { useKeyboard } from "../../../composables/useKeyboard.js";
 
@@ -14,82 +13,34 @@ export function useQuote() {
         market: "CN",
     });
 
-    // 自选股管理
-    const watchlistState = useWatchlist(currentStock);
-
+    // 工具栏状态
     const {
-        watchlist,
-        handleRemoveWatchlistStock,
-    } = watchlistState;
-
-    const {
-        isWatchlisted,
-        activePeriod,
-        handleToggleWatchlist,
+        activePeriod: currentPeriod,
         handleChangePeriod,
-    } = useStockToolbar({
-        isWatchlisted: watchlistState.isWatchlisted,
-        handleToggleWatchlist: watchlistState.handleToggleWatchlist,
-    });
-
-    // 当前导航指数
-    const selectedIndexCode = ref("");
+    } = useStockToolbar();
 
     // 股票搜索框清空信号
     const searchClearCount = ref(0);
 
-    const indexNavRef = ref(null);
+    // 指数导航组件实例引用，用于键盘切换成分股时调用暴露的方法
+    const indexNavigatorRef = ref(null);
 
     // 键盘左右切换指数成分股
-    useKeyboard(indexNavRef);
+    useKeyboard(indexNavigatorRef);
 
     // ==================== 股票切换 ====================
 
     // 统一切换当前股票
-    function selectStock(stock, clearIndex = true) {
+    function selectStock(stock) {
         currentStock.value = stock;
-
-        if (clearIndex) {
-            selectedIndexCode.value = "";
-        }
-    }
-
-    // 通过自选股切换股票
-    function handleSelectWatchlistStock(stock) {
-        selectStock(stock);
-        searchClearCount.value++;
-    }
-
-    // 切换指数时清理股票输入框
-    function handleIndexChange() {
-        searchClearCount.value++;
-    }
-
-    // 通过工具栏选择股票
-    function handleChangeStock(stock) {
-        selectStock(stock);
-    }
-
-    // 通过指数成分股选择股票
-    function handleSelectComponentStock(stock) {
-        // 不清空当前指数
-        selectStock(stock, false);
     }
 
     return {
-        watchlist,
         currentStock,
-        isWatchlisted,
-        selectedIndexCode,
-        activePeriod,
+        currentPeriod,
         searchClearCount,
-        indexNavRef,
-        handleSelectWatchlistStock,
-        handleRemoveWatchlistStock,
-        handleToggleWatchlist,
-        handleIndexChange,
-        handleChangeStock,
-        handleSelectComponentStock,
+        indexNavigatorRef,
+        selectStock,
         handleChangePeriod,
     };
 }

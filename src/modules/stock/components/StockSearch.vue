@@ -12,6 +12,7 @@
       clearable
       style="width: 220px"
       @select="onSelectStock"
+      @blur="handleBlur"
   >
     <template #default="{ item }">
       <div class="stock-suggestion">
@@ -34,6 +35,16 @@ const emit = defineEmits(["select"]);
 const autocompleteRef = ref(null);
 const searchKeyword = ref("");
 
+// 输入框失去焦点时清空
+function handleBlur() {
+  searchSession++;
+  searchKeyword.value = "";
+  autocompleteRef.value.suggestions = [];
+  autocompleteRef.value.close();
+}
+
+let searchSession = 0;
+
 // 搜索股票
 async function querySearch(keyword, callback) {
   const query = keyword.trim();
@@ -43,8 +54,16 @@ async function querySearch(keyword, callback) {
     return;
   }
 
+  const currentSession = searchSession;
+
   try {
     const stocks = await searchStockBasic(query);
+
+    if (currentSession !== searchSession) {
+      callback([]);
+      return;
+    }
+
     callback(stocks || []);
   } catch (error) {
     callback([]);

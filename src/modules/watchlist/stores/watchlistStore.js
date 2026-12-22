@@ -1,4 +1,3 @@
-
 import { defineStore } from "pinia";
 import { useUserStore } from "@/stores/user";
 
@@ -10,6 +9,7 @@ export const useWatchlistStore = defineStore("watchlist", {
     getters: {
         // 判断股票是否已加入自选
         isWatchlisted: (state) => (stock) => {
+            if (!stock) return false;
             return state.stocks.some(
                 item =>
                     item.market === stock.market &&
@@ -28,7 +28,12 @@ export const useWatchlistStore = defineStore("watchlist", {
         // 从本地存储读取自选股
         loadFromStorage() {
             const storedStocks = localStorage.getItem(this.getWatchlistKey());
-            this.stocks = JSON.parse(storedStocks || "[]");
+            try {
+                const parsed = JSON.parse(storedStocks || "[]");
+                this.stocks = Array.isArray(parsed) ? parsed : [];
+            } catch {
+                this.stocks = [];
+            }
         },
 
         // 保存自选股到本地存储

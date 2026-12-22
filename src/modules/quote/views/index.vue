@@ -5,20 +5,18 @@
       <!-- 自选股卡片 -->
       <section class="panel-card watchlist-card">
         <Watchlist
-            :stocks="watchlist"
             :model-value="currentStock"
-            @select-stock="handleSelectWatchlistStock"
-            @remove-stock="handleRemoveWatchlistStock"
+            @select-stock="selectStock"
         />
       </section>
 
       <!-- 精选指数卡片 -->
       <section class="panel-card index-card">
         <IndexNavigator
-            ref="indexNavRef"
-            v-model="selectedIndexCode"
+            ref="indexNavigatorRef"
+            :current-stock="currentStock"
             @index-change="handleIndexChange"
-            @select-stock="handleSelectComponentStock"
+            @select-stock="selectStock"
         />
       </section>
     </aside>
@@ -29,13 +27,12 @@
       <header class="panel-card workbench-top-bar">
         <StockSearch
             :clear-count="searchClearCount"
-            @select="handleChangeStock"
+            @select="selectStock"
         />
         <StockToolbar
-            :period="activePeriod"
-            :is-watchlisted="isWatchlisted"
+            :period="currentPeriod"
+            :stock="currentStock"
             @change-period="handleChangePeriod"
-            @toggle-watchlist="handleToggleWatchlist"
         />
       </header>
 
@@ -48,7 +45,7 @@
       <section class="panel-card workbench-chart-section">
         <KlineChart
             :stock="currentStock"
-            :period="activePeriod"
+            :period="currentPeriod"
         />
       </section>
     </main>
@@ -66,19 +63,12 @@ import Watchlist from "@/modules/watchlist/components/Watchlist.vue";
 import { useQuote } from "../composables/useQuote.js";
 
 const {
-  watchlist,
   currentStock,
-  isWatchlisted,
-  selectedIndexCode,
-  activePeriod,
+  currentPeriod,
   searchClearCount,
-  indexNavRef,
-  handleSelectWatchlistStock,
-  handleRemoveWatchlistStock,
-  handleToggleWatchlist,
+  indexNavigatorRef,
   handleIndexChange,
-  handleChangeStock,
-  handleSelectComponentStock,
+  selectStock,
   handleChangePeriod,
 } = useQuote();
 </script>

@@ -1,6 +1,6 @@
 import { ref } from "vue";
 
-export function useStockToolbar({ isWatchlisted, handleToggleWatchlist }) {
+export function useStockToolbar() {
 
     // 当前 K 线周期
     const activePeriod = ref(0);
@@ -10,9 +10,7 @@ export function useStockToolbar({ isWatchlisted, handleToggleWatchlist }) {
     }
 
     return {
-        isWatchlisted,
-        activePeriod,
-        handleToggleWatchlist,
+        currentPeriod: activePeriod,
         handleChangePeriod,
     };
 }

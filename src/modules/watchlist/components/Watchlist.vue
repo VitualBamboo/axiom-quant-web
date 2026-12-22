@@ -2,12 +2,12 @@
   <div class="watchlist">
     <div class="watchlist-header">
       <span class="watchlist-title">自选股</span>
-      <span class="watchlist-count">{{ stocks.length }}</span>
+      <span class="watchlist-count">{{ watchlistStore.stocks.length }}</span>
     </div>
 
     <div class="watchlist-content">
       <div
-          v-for="item in stocks"
+          v-for="item in watchlistStore.stocks"
           :key="`${item.market}_${item.stockCode}`"
           class="watchlist-item"
           :class="{
@@ -34,7 +34,7 @@
         </button>
       </div>
 
-      <div v-if="stocks.length === 0" class="empty-message">
+      <div v-if="watchlistStore.stocks.length === 0" class="empty-message">
         暂无自选股
       </div>
     </div>
@@ -42,11 +42,12 @@
 </template>
 
 <script setup>
+import { onMounted } from "vue";
+import { useWatchlistStore } from "../stores/watchlistStore.js";
+
+const watchlistStore = useWatchlistStore();
+
 defineProps({
-  stocks: {
-    type: Array,
-    default: () => [],
-  },
   modelValue: {
     type: Object,
     default: null,
@@ -55,15 +56,18 @@ defineProps({
 
 const emit = defineEmits([
   "select-stock",
-  "remove-stock",
 ]);
+
+onMounted(() => {
+  watchlistStore.loadFromStorage();
+});
 
 function selectStock(item) {
   emit("select-stock", item);
 }
 
 function removeStock(item) {
-  emit("remove-stock", item);
+  watchlistStore.removeStock(item);
 }
 </script>
 

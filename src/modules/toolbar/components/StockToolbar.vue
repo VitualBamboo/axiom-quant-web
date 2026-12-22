@@ -56,23 +56,30 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
 import { Star, StarFilled } from "@element-plus/icons-vue";
+import { useWatchlistStore } from "@/modules/watchlist/stores/watchlistStore";
 
-defineProps({
+const props = defineProps({
   period: {
     type: Number,
     default: 0,
   },
-  isWatchlisted: {
-    type: Boolean,
-    default: false,
+  stock: {
+    type: Object,
+    default: null,
   },
 });
 
 const emit = defineEmits([
   "change-period",
-  "toggle-watchlist",
 ]);
+
+const watchlistStore = useWatchlistStore();
+
+const isWatchlisted = computed(() => {
+  return watchlistStore.isWatchlisted(props.stock);
+});
 
 // 切换 K 线周期
 function handleChangePeriod(targetPeriod) {
@@ -81,7 +88,13 @@ function handleChangePeriod(targetPeriod) {
 
 // 切换自选股
 function handleToggleWatchlist() {
-  emit("toggle-watchlist");
+  if (!props.stock) return;
+
+  if (isWatchlisted.value) {
+    watchlistStore.removeStock(props.stock);
+  } else {
+    watchlistStore.addStock(props.stock);
+  }
 }
 </script>
 

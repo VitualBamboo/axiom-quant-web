@@ -48,7 +48,8 @@
                 :class="{
                 'is-active':
                   activeIndexCode === index.code &&
-                  currentIndexMap[index.code] === itemIndex
+                  item.stockCode === currentStock?.stockCode &&
+                  (!currentStock?.market || !item.market || item.market === currentStock.market)
               }"
                 @click="selectStock(index.code, item, itemIndex)"
             >
@@ -80,14 +81,13 @@ import { ArrowDown, ArrowRight } from "@element-plus/icons-vue";
 import { fetchIndexComponents } from "@/api/quote";
 
 const props = defineProps({
-  modelValue: {
-    type: String,
-    default: "",
+  currentStock: {
+    type: Object,
+    default: null,
   },
 });
 
 const emit = defineEmits([
-  "update:modelValue",
   "index-change",
   "select-stock",
 ]);
@@ -105,7 +105,7 @@ const indexOptions = [
 const expandedIndexCode = ref("");
 
 // 当前用于键盘切换的指数
-const activeIndexCode = ref(props.modelValue || "");
+const activeIndexCode = ref("");
 
 // 各指数成分股缓存
 const indexComponentsMap = reactive({});
@@ -116,13 +116,28 @@ const loadingMap = reactive({});
 // 各指数当前选中的成分股位置
 const currentIndexMap = reactive({});
 
-// 父组件主动清空指数时，同步收起列表
+// 外部切换股票时，同步指数高亮状态
 watch(
-    () => props.modelValue,
-    (newValue) => {
-      if (!newValue) {
+    () => props.currentStock,
+    (newStock) => {
+      const indexCode = activeIndexCode.value;
+      if (!indexCode) return;
+
+      const components = indexComponentsMap[indexCode];
+      if (!Array.isArray(components)) return;
+
+      const matchedIndex = components.findIndex(
+          (item) =>
+              item.stockCode === newStock?.stockCode &&
+              (!newStock?.market || !item.market || item.market === newStock.market)
+      );
+
+      if (matchedIndex === -1) {
+        currentIndexMap[indexCode] = -1;
         expandedIndexCode.value = "";
         activeIndexCode.value = "";
+      } else {
+        currentIndexMap[indexCode] = matchedIndex;
       }
     }
 );
@@ -162,7 +177,6 @@ async function toggleIndex(indexCode) {
   expandedIndexCode.value = indexCode;
   activeIndexCode.value = indexCode;
 
-  emit("update:modelValue", indexCode);
   emit("index-change");
 
   await loadIndexComponents(indexCode);
