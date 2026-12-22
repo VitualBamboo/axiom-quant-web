@@ -11,7 +11,7 @@
       size="small"
       clearable
       style="width: 220px"
-      @select="onSelectStock"
+      @select="handleSelectStock"
       @blur="handleBlur"
   >
     <template #default="{ item }">
@@ -31,7 +31,7 @@ import { ref, nextTick } from "vue";
 import { ElMessage } from "element-plus";
 import { searchStockBasic } from "@/api/quote";
 
-const emit = defineEmits(["select"]);
+const emit = defineEmits(["select-stock"]);
 const autocompleteRef = ref(null);
 const searchKeyword = ref("");
 
@@ -72,9 +72,9 @@ async function querySearch(keyword, callback) {
 }
 
 // 选择股票
-async function onSelectStock(stock) {
+async function handleSelectStock(stock) {
   searchKeyword.value = "";
-  emit("select", stock);
+  emit("select-stock", stock);
 
   await nextTick();
   autocompleteRef.value?.blur();

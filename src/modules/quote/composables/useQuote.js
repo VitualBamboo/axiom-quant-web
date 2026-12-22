@@ -1,5 +1,4 @@
 import { ref } from "vue";
-import { useStockToolbar } from "@/modules/toolbar/composables/useStockToolbar";
 
 export function useQuote() {
 
@@ -12,17 +11,19 @@ export function useQuote() {
         market: "CN",
     });
 
-    // 工具栏状态
-    const {
-        activePeriod: currentPeriod,
-        handleChangePeriod,
-    } = useStockToolbar();
+    // 当前 K 线周期
+    const currentPeriod = ref(0);
+
+    // 切换 K 线周期
+    function handleChangePeriod(period) {
+        currentPeriod.value = period;
+    }
 
     // 股票搜索框清空信号
     const searchClearCount = ref(0);
 
     // 统一切换当前股票
-    function selectStock(stock) {
+    function handleSelectStock(stock) {
         currentStock.value = stock;
     }
 
@@ -30,7 +31,7 @@ export function useQuote() {
         currentStock,
         currentPeriod,
         searchClearCount,
-        selectStock,
+        handleSelectStock,
         handleChangePeriod,
     };
 }

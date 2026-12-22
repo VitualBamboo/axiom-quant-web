@@ -6,7 +6,7 @@
       <section class="panel-card watchlist-card">
         <Watchlist
             :model-value="currentStock"
-            @select-stock="selectStock"
+            @select-stock="handleSelectStock"
         />
       </section>
 
@@ -14,7 +14,7 @@
       <section class="panel-card index-card">
         <IndexNavigator
             :current-stock="currentStock"
-            @select-stock="selectStock"
+            @select-stock="handleSelectStock"
         />
       </section>
     </aside>
@@ -25,7 +25,7 @@
       <header class="panel-card workbench-top-bar">
         <StockSearch
             :clear-count="searchClearCount"
-            @select="selectStock"
+            @select-stock="handleSelectStock"
         />
         <StockToolbar
             :period="currentPeriod"
@@ -64,7 +64,7 @@ const {
   currentStock,
   currentPeriod,
   searchClearCount,
-  selectStock,
+  handleSelectStock,
   handleChangePeriod,
 } = useQuote();
 </script>
