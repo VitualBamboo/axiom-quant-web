@@ -1,7 +1,7 @@
 import { onMounted, onBeforeUnmount } from "vue";
 
 // 行情工作台键盘操作
-export function useQuoteKeyboard(indexNavRef) {
+export function useKeyboard(indexNavRef) {
 
     // 键盘左右切换指数成分股
     function handleKeyDown(event) {

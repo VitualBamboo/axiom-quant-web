@@ -9,7 +9,7 @@ const routes = [
         children: [
             {
                 path: "quote",
-                name: "QuoteWorkbench",
+                name: "Quote",
                 component: () => import("@/modules/quote/views/index.vue"),
             },
             {

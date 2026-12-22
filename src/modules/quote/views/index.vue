@@ -12,7 +12,7 @@
         />
       </section>
 
-      <!-- 常见指数卡片 -->
+      <!-- 精选指数卡片 -->
       <section class="panel-card index-card">
         <IndexNavigator
             ref="indexNavRef"
@@ -56,14 +56,14 @@
 </template>
 
 <script setup>
-import StockToolbar from "../components/StockToolbar.vue";
-import ValuationBar from "../components/ValuationBar.vue";
-import KlineChart from "../components/KlineChart.vue";
+import StockToolbar from "@/modules/toolbar/components/StockToolbar.vue";
+import ValuationBar from "@/modules/fundamental/components/ValuationBar.vue";
+import KlineChart from "@/modules/quote/components/KlineChart.vue";
 import StockSearch from "@/modules/stock/components/StockSearch.vue";
 import IndexNavigator from "@/modules/index/components/IndexNavigator.vue";
 import Watchlist from "@/modules/watchlist/components/Watchlist.vue";
 
-import { useQuoteWorkbench } from "../composables/useQuoteWorkbench";
+import { useQuote } from "../composables/useQuote.js";
 
 const {
   watchlist,
@@ -80,7 +80,7 @@ const {
   handleChangeStock,
   handleSelectComponentStock,
   handleChangePeriod,
-} = useQuoteWorkbench();
+} = useQuote();
 </script>
 
 <style scoped lang="less">
