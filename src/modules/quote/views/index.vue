@@ -14,7 +14,6 @@
       <section class="panel-card index-card">
         <IndexNavigator
             :current-stock="currentStock"
-            @index-change="handleIndexChange"
             @select-stock="selectStock"
         />
       </section>
@@ -65,7 +64,6 @@ const {
   currentStock,
   currentPeriod,
   searchClearCount,
-  handleIndexChange,
   selectStock,
   handleChangePeriod,
 } = useQuote();

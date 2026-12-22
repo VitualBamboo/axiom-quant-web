@@ -93,7 +93,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits([
-  "index-change",
   "select-stock",
 ]);
 
@@ -186,8 +185,6 @@ async function toggleIndex(indexCode) {
   activeIndexCode.value = indexCode;
 
   indexListRef.value?.focus();
-
-  emit("index-change");
 
   await loadIndexComponents(indexCode);
 }
