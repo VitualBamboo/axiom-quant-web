@@ -13,7 +13,6 @@
       <!-- 精选指数卡片 -->
       <section class="panel-card index-card">
         <IndexNavigator
-            ref="indexNavigatorRef"
             :current-stock="currentStock"
             @index-change="handleIndexChange"
             @select-stock="selectStock"
@@ -66,7 +65,6 @@ const {
   currentStock,
   currentPeriod,
   searchClearCount,
-  indexNavigatorRef,
   handleIndexChange,
   selectStock,
   handleChangePeriod,

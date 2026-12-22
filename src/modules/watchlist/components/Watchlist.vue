@@ -5,7 +5,11 @@
       <span class="watchlist-count">{{ watchlistStore.stocks.length }}</span>
     </div>
 
-    <div class="watchlist-content">
+    <div
+        ref="watchlistContentRef"
+        class="watchlist-content"
+        tabindex="0"
+    >
       <div
           v-for="item in watchlistStore.stocks"
           :key="`${item.market}_${item.stockCode}`"
@@ -42,12 +46,13 @@
 </template>
 
 <script setup>
-import { onMounted } from "vue";
+import { ref, onMounted } from "vue";
 import { useWatchlistStore } from "../stores/watchlistStore.js";
+import { useKeyboard } from "@/composables/useKeyboard.js";
 
 const watchlistStore = useWatchlistStore();
 
-defineProps({
+const props = defineProps({
   modelValue: {
     type: Object,
     default: null,
@@ -58,17 +63,59 @@ const emit = defineEmits([
   "select-stock",
 ]);
 
+const watchlistContentRef = ref(null);
+
 onMounted(() => {
   watchlistStore.loadFromStorage();
 });
 
+// 选择自选股
 function selectStock(item) {
   emit("select-stock", item);
+  watchlistContentRef.value?.focus();
 }
 
+// 删除自选股
 function removeStock(item) {
   watchlistStore.removeStock(item);
+  watchlistContentRef.value?.focus();
 }
+
+// 键盘上下切换自选股
+function changeStock(direction) {
+  const stocks = watchlistStore.stocks;
+
+  if (!stocks.length) return;
+
+  const currentIndex = stocks.findIndex(
+      item =>
+          item.market === props.modelValue?.market &&
+          item.stockCode === props.modelValue?.stockCode
+  );
+
+  let nextIndex = currentIndex + direction;
+
+  if (nextIndex < 0) {
+    nextIndex = stocks.length - 1;
+  } else if (nextIndex >= stocks.length) {
+    nextIndex = 0;
+  }
+
+  selectStock(stocks[nextIndex]);
+}
+
+function goPre() {
+  changeStock(-1);
+}
+
+function goNext() {
+  changeStock(1);
+}
+
+useKeyboard(watchlistContentRef, {
+  onPrevious: goPre,
+  onNext: goNext,
+});
 </script>
 
 <style scoped lang="less">
@@ -105,6 +152,7 @@ function removeStock(item) {
   min-height: 0;
   padding: 4px 0;
   overflow-y: auto;
+  outline: none;
 }
 
 .watchlist-item {

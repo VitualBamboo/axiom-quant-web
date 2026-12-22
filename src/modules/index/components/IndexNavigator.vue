@@ -2,7 +2,11 @@
   <div class="security-navigator">
     <div class="navigator-title">市场指数</div>
 
-    <div class="index-list">
+    <div
+        ref="indexListRef"
+        class="index-list"
+        tabindex="0"
+    >
       <div
           v-for="index in indexOptions"
           :key="index.code"
@@ -79,6 +83,7 @@
 import { ref, reactive, watch } from "vue";
 import { ArrowDown, ArrowRight } from "@element-plus/icons-vue";
 import { fetchIndexComponents } from "@/api/quote";
+import { useKeyboard } from "@/composables/useKeyboard.js";
 
 const props = defineProps({
   currentStock: {
@@ -115,6 +120,8 @@ const loadingMap = reactive({});
 
 // 各指数当前选中的成分股位置
 const currentIndexMap = reactive({});
+
+const indexListRef = ref(null);
 
 // 外部切换股票时，同步指数高亮状态
 watch(
@@ -171,11 +178,14 @@ async function loadIndexComponents(indexCode) {
 async function toggleIndex(indexCode) {
   if (expandedIndexCode.value === indexCode) {
     expandedIndexCode.value = "";
+    activeIndexCode.value = "";
     return;
   }
 
   expandedIndexCode.value = indexCode;
   activeIndexCode.value = indexCode;
+
+  indexListRef.value?.focus();
 
   emit("index-change");
 
@@ -190,9 +200,11 @@ function selectStock(indexCode, item, itemIndex) {
   currentIndexMap[indexCode] = itemIndex;
 
   emit("select-stock", item);
+
+  indexListRef.value?.focus();
 }
 
-// 左右键盘切换
+// 上下键盘切换成分股
 function changeStock(direction) {
   const indexCode = activeIndexCode.value;
   const components = indexComponentsMap[indexCode];
@@ -231,6 +243,11 @@ defineExpose({
   goPre,
   goNext,
 });
+
+useKeyboard(indexListRef, {
+  onPrevious: goPre,
+  onNext: goNext,
+});
 </script>
 
 <style scoped lang="less">
@@ -258,6 +275,7 @@ defineExpose({
   min-height: 0;
   overflow-y: auto;
   padding: 6px 0;
+  outline: none;
 }
 
 .index-header {
